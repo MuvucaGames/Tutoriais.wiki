@@ -13,3 +13,8 @@ De forma sucinta, é uma ferramenta que gerencia toda a vida de um dado projeto,
 O GIT é uma ferramenta de versionamento amplamente utilizada em projetos com grande numero de colaboradores, sem contar que é a plataforma na qual roda o GITHUB, serviço online que provê um servidor GIT gratuito para projetos opensource. Assim sendo, este será a ferramenta utilizada no projeto. 
 
 Agora, sem mais delongas, vamos ao real tutorial de como utilizar o GIT.
+
+# Estrutura básica do GIT
+
+O GIT trabalha com um servidor principal, o que no nosso caso será github, e inúmeros sub-servidores, para cada um que estiver trabalhando no projeto. A idéia é que tu tenha um servidor em sua máquina e que vá trabalhando nele, e quando tiver terminando teu trabalho, tu suba suas alterações então para o servidor principal. Difícil de entender? Então deixe-me ver se uma imagem ajuda:
+
