@@ -18,3 +18,4 @@ Agora, sem mais delongas, vamos ao real tutorial de como utilizar o GIT.
 
 O GIT trabalha com um servidor principal, o que no nosso caso será github, e inúmeros sub-servidores, para cada um que estiver trabalhando no projeto. A idéia é que tu tenha um servidor em sua máquina e que vá trabalhando nele, e quando tiver terminando teu trabalho, tu suba suas alterações então para o servidor principal. Difícil de entender? Então deixe-me ver se uma imagem ajuda:
 
+![Estrutura do Git](https://raw.githubusercontent.com/MuvucaGames/Tutoriais/master/imagens/EstruturaGit.png)
