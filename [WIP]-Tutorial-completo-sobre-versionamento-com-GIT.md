@@ -37,3 +37,26 @@ Antes de explicar para vocês qual o fluxo para se trabalhar no GIT, vou passar 
 * **Push:** E agora, não menos importante, o grande comando **push**. Este comando é semelhante ao comando **commit**, mas agora ele envia tudo que está no seu **Repositório local** e **Branch vigente** para o repositório do servidor (github). Ou seja, só após você executar este comando é que as pessoas do projeto conseguirá ver o que tu fez até então!
 
 E esses são os principais comandos e conceitos do GIT. Agora que sabemos o que cada um significa, temos que ver como que eles funcionando na prática, certo? Então segure-se bem e me acompanhe ;P
+
+# Fluxos de trabalho
+
+Nesta seção irei detalhar agora com calma alguns dos fluxos de trabalho utilizando o GIT. Eu dominio muito mais o primeiro da lista, que é o mais básico, no caso, o **Fluxo de Trabalho Centralizado**, mas nada impede de usarmos outro fluxo no projeto. Lembrando que estes fluxos são descritos no próprio manual do GIT.
+
+## Fluxo de Trabalho Centralizado
+
+O fluxo de trabalho centralizado é o mais familiar para aqueles que vieram de outras ferramentas de versionamento mais antigas, como o CVS ou SVN. Nele você tem apenas um único servidor, e diversas pessoas trabalhando em seus repositórios locais e enfim subindo os documentos para o repositório principal (servidor).
+
+Explicando detalhadamente desde o inicio da vida de um repositório com **Fluxo de trabalho centralizado**, ele funcionaria desta forma:
+
+1. É criado um repositório novo no servidor para o projeto X.
+2. Cada membro da equipe **clona** o repositório em sua máquina local.
+3. Para cada tarefa ou subtarefa que for feita, cada membro da equipe cria uma nova **branch** em seu repositório local (lembrando de dar um nome intuitivo para a branch) e logo em seguida efetua um **checkout** para a nova branch criada.
+4. Então cada um segue com sua atividade e a medida que desejar, a pessoa **adiciona** e realiza **commit** de suas alterações, para que o repositório local guarde o histórico do que foi feito. Este passo é executado até que a tarefa ou subtarefa esteja concluida.
+5. Após a tarefa estar concluido e feito o **commit** no repositório local, o membro da equipe faz **checkout** para a branch principal, no caso, a **branch master** e realiza o comando **pull** para atualizar seu repositório local com os documentos mais novos feitos pela equipe.
+6. Feito o **pull**, deve-se então realizar o **merge** da branch criada no **3º passo** com a branch **master**, juntando assim os documentos em seu repositório local.
+7. Por fim, é realizado o comando **push** para que suas alterações sejam enviadas ao repositório central, o que no nosso caso seria o github.
+8. Após feito o **push**, a pessoa pode apagar a branch criada (se desejar) e então deve escolher uma nova tarefa ou subtarefa e voltar ao **3º passo**. E isso continua até que o projeto esteja concluído.
+
+Este fluxo se chama **Fluxo de Trabalho Centralizado**, pois temos um único repositório servidor servindo como centralizador do código entre as equipes de desenvolvimento. É um fluxo bastante utilizado em mundo corporativo onde temos uma equipe pequena trabalhando. Porém mostra-se inviável em grandes projetos opensource, como por exemplo o projeto do kernel do GNU Linux.
+
+O legal é que o GIT, mesmo sendo mais novo, lida melhor com **conflitos** se for usado este fluxo, do que se você usar um versionador puramente centralizado, como o **CVS** ou **SVN**. O que quero dizer com isso é que se este fluxo for seguido da maneira descrita acima (existem outras formas de seguir com este fluxo), dificilmente a pessoa irá se deparar com um **conflito**, que nada mais é do que quando mais de uma pessoa altera um mesmo arquivo ao mesmo tempo em paralelo, e uma sobe primeiro e quando a segunda atualiza seus documentos para só então subir suas alterações, o versionador não permite pois não sabe dizer qual arquivo é o correto, e então a pessoa tem que fazer **merge** manualmente entre os dois arquivos para só então subir no servidor.
