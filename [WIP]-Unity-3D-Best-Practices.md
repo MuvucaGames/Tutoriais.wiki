@@ -64,3 +64,7 @@ if (myObjet == null){
 ##Time##
 
 **Mantenha sua própria classe Time para realizar pausas mais facilmente.** Utilize Time.DeltaTime e Time.TimeSinceLevelLoad para 'contabilizar' pausas e TimeScale. Isto exigirá disciplina dos programadores, mas tornará as coisas mais fáceis e organizadas a longo prazo, especialmente quando executado de locais diferentes (Ex: animações de interfaces, e animações de jogo).
+
+##Spawning Objects##
+
+**Não deixe objetos 'Spawnados' quebrar sua hierarquia ao executar o jogo** Defina o objeto de cena como 'pai hierarquico' dele para ser mais fácil encontrá-lo quando o jogo está em execução. Este objeto pode ser vázio ou até mesmo um Singleton, para facilitar o acesso via código.
