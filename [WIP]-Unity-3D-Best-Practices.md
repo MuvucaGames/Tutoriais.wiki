@@ -68,3 +68,39 @@ if (myObjet == null){
 ##Spawning Objects##
 
 **Não deixe objetos 'Spawnados' quebrar sua hierarquia ao executar o jogo** Defina o objeto de cena como 'pai hierarquico' dele para ser mais fácil encontrá-lo quando o jogo está em execução. Este objeto pode ser vázio ou até mesmo um Singleton, para facilitar o acesso via código.
+
+##Class Design##
+
+**Utilize Singletons quando conveniente** A classe à seguir tornará como Singleton qualquer classe que a Herdar.
+
+```
+public class Singleton<T> : MonoBehaviour where T : MonoBehaviour
+{
+   protected static T instance;
+
+   /**
+      Returns the instance of this singleton.
+   */
+   public static T Instance
+   {
+      get
+      {
+         if(instance == null)
+         {
+            instance = (T) FindObjectOfType(typeof(T));
+
+            if (instance == null)
+            {
+               Debug.LogError("An instance of " + typeof(T) + 
+                  " is needed in the scene, but there is none.");
+            }
+         }
+
+         return instance;
+      }
+   }
+}
+```
+
+Singletons são úteis quando usados como gestores, tal como ParticleManager, AudioManager ou GUIManager.
+(continua...)
