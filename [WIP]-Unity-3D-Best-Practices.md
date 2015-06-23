@@ -1,0 +1,63 @@
+# Unity3D Best Practices #
+
+Aqui seram descritas as melhores praticas para usar Unity 3D, que foram copiadas e adaptadas de alguns sites, na maioria de [Glen Stevens](http://www.glenstevens.ca/unity3d-best-practices/)
+
+##Process##
+
+**Cada membro do time deve manter uma segunda copia do projeto para testes** se o time estiver usando controle de versionamento(Git por exemplo). Quando mudanças forme realizadas no projeto, essa segunda copia(copia limpa) deve ser atualizada e testada. Ninguém deve fazer alterações nas suas copias limpas. Elas sao especialmente importantes quando se trata de verificar Assets que estão faltando.
+
+##Organização da Scene##
+
+**Game Object vazios(empty game objects) nomeados devem ser usados como pastas nas Scenes.** Scenes que são organizadas com cuidado facilitam a procura de Objects.
+
+
+
+**Coloque os Prefabs e as pastas (Empty Gmae Object) nas coordenadas 0 0 0.** Se a Transform nao é especificamente usada no posicionalento de um Object, esse deve estar na origem (x= 0, y= 0, z= 0). Deste modo tende-se a ter menos perigo de encontrar problemas com posicionamento local e global, tornando o código mais simples.
+
+
+
+**Coloque o chão do World na coordenada y = 0.** Isso facilitara na hora de colocar objetos no chão, e o World poderá ser tratado como 2D (quando apropriado) na logica, na inteligencia artificial e física do jogo.
+
+
+**Faça o jogo rodar a partir de todas as Scenes.** Isso reduzira dramaticamente o tempo dos testes. Para fazer rodar de todas as Scenes duas coisas são necessárias:
+
+Primeiro, forneça uma maneira de simular qualquer informação necessária de Scences previamente carregadas, se essas não estiverem disponíveis.
+
+Segundo, Objects que devem existir através de diferentes Scenes, devem ser invocados da seguinte maneira:
+
+
+
+```C#
+myObject = FindMyObjectInScene();
+
+if (myObjet == null){
+    myObject = SpawnMyObject();
+}
+```
+
+##Arte##
+
+
+**Coloque o pivot dos personagens e objetos que ficam de pé em suas bases, não nos seus centros.** Isso facilita na hora de colocar os objetos não chão com precisão. Também ajuda na logica de um jogo 3D, podendo ser tratado como um 2D, se possível.
+
+**Crie todas as Meshes olhando para a mesma direção (eixo Z positivo ou negativo).** Isso se aplica para todas as Meshes que tenham o conceito de direção, por exemplo personagens. Muitos algorítimos serão simplificados se todos encararem a mesma direção originalmente.
+
+**Use a escala certa desdo princípio.** Quando criar as artes, faca de forma com que elas possam ser diretamente importadas sem precisar modificar a escala (scale transform 1, 1, 1).  Use o cubo padrão do Unity para fazer comparações de escala. Escolha uma razão entre a escala global para unidade do Unity, e guarde-a durante o resto do desenvolvimento.
+
+**Make a two-poly plane** to use for GUI components and manually created particles. Make the plane face the positive z-axis for easy billboarding and easy GUI building.
+
+**Crie e use artes teste**
+
+- Squares labelled for skyboxes.
+- A grid.
+- Various flat colours for shader testing: white, black, 50% grey, red, green, blue, magenta, yellow, cyan.
+- Gradients for shader testing: black to white, red to green, red to blue, green to blue.
+- Black and white checkerboard.
+- Smooth and rugged normal maps.
+- A lighting rig (as prefab) for quickly setting up test scenes.
+
+
+##Prefabs##
+
+**Use Prefabs para tudo.** Os únicos objetos na Scene que não são Prefabs devem ser pastas(Empty Game Object). Até mesmo objetos únicos que devem *ser usados somente uma vez* devem ser Prefabs. Isso facilita na hora de fazer modificações que não necessitam mudanças na Scenes.
+
