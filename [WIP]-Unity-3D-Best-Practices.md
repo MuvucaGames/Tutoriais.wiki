@@ -42,7 +42,7 @@ if (myObjet == null){
 
 **Crie todas as Meshes olhando para a mesma direção (eixo Z positivo ou negativo).** Isso se aplica para todas as Meshes que tenham o conceito de direção, por exemplo personagens. Muitos algorítimos serão simplificados se todos encararem a mesma direção originalmente.
 
-**Use a escala certa desdo princípio.** Quando criar as artes, faca de forma com que elas possam ser diretamente importadas sem precisar modificar a escala (scale transform 1, 1, 1).  Use o cubo padrão do Unity para fazer comparações de escala. Escolha uma razão entre a escala global para unidade do Unity, e guarde-a durante o resto do desenvolvimento.
+**Use a escala certa desdo princípio.** Quando criar as artes, faca de forma com que elas possam ser diretamente importadas sem precisar modificar a escala (scale transform x=1, y=1, z=1).  Use o cubo padrão do Unity para fazer comparações de escala. Escolha uma razão entre a escala global para unidade do Unity, e guarde-a durante o resto do desenvolvimento.
 
 **Make a two-poly plane** to use for GUI components and manually created particles. Make the plane face the positive z-axis for easy billboarding and easy GUI building.
 
