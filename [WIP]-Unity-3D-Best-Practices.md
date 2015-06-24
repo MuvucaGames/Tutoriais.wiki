@@ -104,3 +104,11 @@ public class Singleton<T> : MonoBehaviour where T : MonoBehaviour
 
 Singletons são úteis quando usados como gestores, tal como ParticleManager, AudioManager ou GUIManager.
 (continua...)
+
+##Texto##
+
+**Se você tem muita história em texto, coloque-os em um arquivo**. Não coloque-os em um campo para edição no inspector. Faça que seja fácil de alterar sem a necessidade de abrir o editor do Unity, e especialmente sem que seja necessário salvar a Scene.
+
+**Se você planeja traduzir, separe todas as string em um local.** Existem muitas formas de fazer isso. Uma maneira é definir um Text Class com um campo string público para cada string, com o padrão marcado como Inglês, por exemplo. Outras linguagens herdam essa classe e reescrevem os campos com suas próprias traduções equivalentes.
+
+Técnicas mais sofisticadas (apropriada quando o campo de texto é muito grande e/ou o numero de linguagens é grande) vão ler em uma planilha e entender qual é a string certa baseada na linguagem escolhida.
