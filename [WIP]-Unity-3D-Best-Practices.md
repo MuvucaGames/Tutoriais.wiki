@@ -61,7 +61,7 @@ if (myObjet == null){
 
 **Use Prefabs para tudo.** Os únicos objetos na Scene que não são Prefabs devem ser pastas(Empty Game Object). Até mesmo objetos únicos que devem *ser usados somente uma vez* devem ser Prefabs. Isso facilita na hora de fazer modificações que não necessitam mudanças na Scenes.
 
-##Time##
+##Time (Tempo)##
 
 **Mantenha sua própria classe Time para realizar pausas mais facilmente.** Utilize Time.DeltaTime e Time.TimeSinceLevelLoad para 'contabilizar' pausas e TimeScale. Isto exigirá disciplina dos programadores, mas tornará as coisas mais fáceis e organizadas a longo prazo, especialmente quando executado de locais diferentes (Ex: animações de interfaces, e animações de jogo).
 
