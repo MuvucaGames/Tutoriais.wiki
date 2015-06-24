@@ -57,7 +57,7 @@ if (myObjet == null){
 - A lighting rig (as prefab) for quickly setting up test scenes.
 
 
-##Prefabs##
+##(WIP)Prefabs##
 
 **Use Prefabs para tudo.** Os únicos objetos na Scene que não são Prefabs devem ser pastas(Empty Game Object). Até mesmo objetos únicos que devem *ser usados somente uma vez* devem ser Prefabs. Isso facilita na hora de fazer modificações que não necessitam mudanças na Scenes.
 
