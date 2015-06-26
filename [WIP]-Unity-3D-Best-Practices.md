@@ -407,6 +407,6 @@ public class example : MonoBehaviour {
 
 **A classe Transform herda de IEnumerable, o que significa que voce pode facilmente iterar pelos filhos em um foreach.** Apenas lembre que sentenças de foreach declaram uma variável que é adicionada à memória e essa memória não será esvaziada no IOS, então isto causa falha de memória.
 
-**Se um dia criar meshes ou texturas dinamicas, tenha certeza de marca-lás como "HideFlads.DontSave", ou você verá a mensagem "Cleaning up leaked objects" toda vez que for salvar.
+**Se um dia criar meshes ou texturas dinamicas, tenha certeza de marca-lás como "HideFlads.DontSave", ou você verá a mensagem "Cleaning up leaked objects" toda vez que for salvar.**
 
-Se recorrer ao SendMessage, tenha certeza de verificar quando um script está ativado dentro da da função, ja que mesmo scripts desativados recebem mensagens.**
+**Se recorrer ao SendMessage, tenha certeza de verificar quando um script está ativado dentro da da função, ja que mesmo scripts desativados recebem mensagens.**
