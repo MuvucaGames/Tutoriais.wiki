@@ -149,3 +149,119 @@ Documente o seguinte:
 * Preferências de idioma.
 * Estrutura da Prefab.
 * Layer de Animação.
+
+##Padrão de Nomeação e Estrutura de Pastas##
+
+**Siga uma convenção de nomeação e estrutura de pastas documentada.** Nomeação e estrutura de pastas consistentes deixam fácil de achar as coisas e imaginar o que são elas.
+
+###Princípios Gerais de Nomeação###
+
+1. Chame a coisa pelo que ela é. Um pássaro deve ser chamado de Pássaro.
+2. Escolha nomes que podem ser pronuciados e lembrados. Se fizer um jogo sobre os Mayas não chame seu level de QuetzalcoatisReturn.
+3. Seja consistente. Quando escolher um nome, use-o.
+4. Use PascalCase como este: ComplicatedVerySpecificObject. Não use espaços, underlines ou hífens, sem exceções (veja a area de Nomeando Aspectos Diferentes de uma Mesma Coisa).
+5. Não use números de versões ou palavras para indicar seu progresso (WIP, Final).
+6. Não use abreviações: DVamp@W deve ser DarkVampire@Walk .
+7. Use a terminologia descrita no documento de design (GDD): se no documento chamar a destruição de uma animação de _Die_, então use DarkVampire@Die e não DarkVampire@Death .
+8. Mantenha o descritor mais especifico à esquerda: use DarkVampire e não VampireDark; PauseButton e não ButtonPaused. Deixando, por exemplo, mais fácil de achar o botão pause no _inspector_ se todos os botões não começarem com a palavra _Button_ (Muitas pessoas preferem o inverso, porque isso torna o agrupamento visual mais óbvio. No entanto, nomes não são para agrupamento, pastas sim. Nomes são para distinguir os objetos do mesmo tipo para que sejam encontrados de forma confiavél e rápida).
+9. Alguns nomes formam uma sequência. Use números nesses nomes, por exemplo: PathNode0.PathNode1. Sempre comece com 0 e não 1.
+10. Não use os números em coisas que não formam uma sequência. Por exemplo: Bird0, Bird1 e Bird2 devem ser Flamingo, Eagle e Swallow.
+11. Coloque dois underlines como um prefixo em objetos temporários: __Player_Backup.
+
+###Nomeando Aspectos Diferentes de uma Mesma Coisa###
+
+Use underlines entre o nome principal e a palavra que descreve o "aspecto". Por exemplo:
+
+* **Estados dos botões GUI** EnterButton_Active, EnterButton_Inactive
+* **Texturas** DarkVampire_Diffuse, DarkVampire_Normalmap
+* **Skybox** JungleSky_Top, JungleSky_North
+* **Grupos de LOD** DarkVampire_LOD0, DarkVampire_LOD1
+
+Não use esta convensão apenas para distinguir entre tipos diferentes de itens, por exemplo Rock_Small, Rock_Large devem ser SmallRock, LargeRock.
+
+###Estrutura###
+
+A organização das Scenes, pastas do projeto e pastas dos scripts devem seguir um padrão similar.
+
+####Estrutura de Pastas####
+
+```
+Materials
+GUI
+Effects
+Meshes
+   Actors
+      DarkVampire
+      LightVampire
+      ...
+   Structures
+      Buildings
+      ...
+   Props
+      Plants
+      ...
+   ...
+Plugins
+Prefabs
+   Actors
+   Items
+   ...
+Resources
+   Actors
+   Items
+   ...
+Scenes
+   GUI
+   Levels
+   TestScenes
+Scripts
+Textures
+GUI
+Effects
+...
+```
+
+####Estrutura da Scene####
+```
+Cameras
+Dynamic Objects
+Gameplay
+   Actors
+   Items
+   ...
+GUI
+   HUD
+   PauseMenu
+   ...
+Management
+Lights
+World
+   Ground
+   Props
+   Structure
+   ...
+```
+
+####Estrutura das pastas de Script####
+```
+ThirdParty
+   ...
+MyGenericScripts
+   Debug
+   Extensions
+   Framework
+   Graphics
+   IO
+   Math
+   ...
+MyGameScripts
+   Debug
+   Gameplay
+      Actors
+      Items
+      ...
+   Framework
+   Graphics
+   GUI
+   ...
+```
