@@ -59,7 +59,47 @@ if (myObjet == null){
 
 ##(WIP)Prefabs##
 
-**Use Prefabs para tudo.** Os únicos objetos na Scene que não são Prefabs devem ser pastas(Empty Game Object). Até mesmo objetos únicos que devem *ser usados somente uma vez* devem ser Prefabs. Isso facilita na hora de fazer modificações que não necessitam mudanças na Scenes.
+**Use Prefabs para tudo.** Os únicos objetos na Scene que não são Prefabs devem ser pastas(Empty Game Object). Até mesmo objetos únicos que devem ser _usados somente uma vez_ devem ser Prefabs. Isso facilita na hora de fazer modificações que não necessitam mudanças na Scenes.
+
+**Use prefabs separados para especialização; não especialize instâncias.** Se você tiver dois tipos de inimigos e eles apenas se diferenciam pelas propriedades, faça prefabs separados para as propriedades e ligue a eles. Isto deixa possível:
+
+* fazer mudanças para cada tipo em um mesmo lugar
+* fazer mudanças sem ter que mudar a scene.
+
+Se você tiver muitos tipos de inimigos, a especialização ainda assim não devem ser feitas na instância no editor. Uma alternativa é fazer processualmente, ou usando um arquivo central ou prefab para todos os inimigos. Um simples campo dropdown pode ser usado para diferenciar os inimigos, ou um algoritmo baseado na posição do inimigo ou o progresso do player.
+
+**Ligue prefabs aos prefabs; não ligue instancias às instâncias.** As ligações aos prefabs são mantidos quando arrastar um prefab na scene; ligações entre as instâncias não. Ligar as prefabs sempre que possível reduz a configuração da scene e reduz a necessidade de mudanças nas scenes.
+
+**Sempre que possível, estabeleça automaticamente as ligações entre as instâncias.** Se você precisa ligar as instâncias, estabeleça as ligações com programação. Por exemplo, o prefab do player pode registrar-se como o _GameManager_ quando iniciar, ou o _GameManager_ pode achar a instancia do prefab do player quando iniciar.
+
+**Não coloque os meshes como raiz dos prefabs se você vai adicionar outros scripts.** Quando você faz um prefab de um mesh, primeiro coloque o mesh em um _Game Object_ vazio e faça esse ser a raiz. Coloque os scripts na raiz, não no nó do mesh. Deste jeito é muito mais fácil trocar o mesh por outro mesh sem perder os valores que você marcou no inspector.
+
+**Use Prefab com ligações como uma alternativa a prefabs aninhados.** O Unity não suporta o aninhamento de prefabs e as soluções de terceiros podem ser perigosas quando se trabalha em equipe, pois o relacionamento entre os prefabs aninhados não é óbvio.
+
+**Use processos seguros para ramificar prefabs.** A explicação usa o prefab de Player como um exemplo.
+
+Faça uma mudança arriscada no prefab do Player como a seguir:
+
+1. Duplique o prefab do player.
+2. Renomeie a cópia como __Player_Backup.
+3. Faça as mudanças no prefab do player.
+4. Se tudo funcionar, delete o __Player_Backup.
+
+Não renomeie a cópia como Player_new e faça as mudanças nele!
+
+Algumas situações são mais complicadas. Por exemplo, uma certa mudança pode envolver duas pessoas, e seguir o processo acima pode parar o trabalho na scene para todo mundo até que a segunda pessoa termine. Se for rápido o suficiente, ainda assim utilize o processo acima. Para mudanças que demorem mais, o processo a seguir pode ser utilizado:
+
+1. Pessoa 1:
+- Duplique o prefab do Player.
+- Renomeie-o para __Player_WithNewFeature ou __Player_ForPerson2.
+- Faça as mudanças na cópia e faça um commit/mande para a Pessoa 2.
+2. Pessoa 2:
+- Faça as mudanças no novo prefab.
+- Duplique o prefab do Player e renomeie como __Player_Backup.
+- Arraste a instância __Payer_withNewFeature para a Scene.
+- Arraste a instância para o prefab original do Player.
+- Se tudo funcionar, delete o __Player_Backup e o __Player_WithNewFeature.
+
 
 ##Time (Tempo)##
 
