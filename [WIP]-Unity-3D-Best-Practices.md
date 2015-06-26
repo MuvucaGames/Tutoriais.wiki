@@ -44,17 +44,17 @@ if (myObjet == null){
 
 **Use a escala certa desdo princípio.** Quando criar as artes, faca de forma com que elas possam ser diretamente importadas sem precisar modificar a escala (scale transform x=1, y=1, z=1).  Use o cubo padrão do Unity para fazer comparações de escala. Escolha uma razão entre a escala global para unidade do Unity, e guarde-a durante o resto do desenvolvimento.
 
-**Make a two-poly plane** to use for GUI components and manually created particles. Make the plane face the positive z-axis for easy billboarding and easy GUI building.
+**Faça um objeto plano** para usar com componentes GUI e particulas criadas manualmente. Faça o lado plano virado para o z-axis para facilitar o billboarding (colocar textura, imagem, etc) e a construção de uma GUI.
 
-**Crie e use artes teste**
+**Crie e use artes de teste**
 
-- Squares labelled for skyboxes.
-- A grid.
-- Various flat colours for shader testing: white, black, 50% grey, red, green, blue, magenta, yellow, cyan.
-- Gradients for shader testing: black to white, red to green, red to blue, green to blue.
-- Black and white checkerboard.
-- Smooth and rugged normal maps.
-- A lighting rig (as prefab) for quickly setting up test scenes.
+- Marcas quadradas para os Skyboxes (Céu).
+- Um grid.
+- Varias cores lisas para teste de sombreamento: branco, preto, 50% cinza, vermelho, verde, azul, magenta, amarelo e ciano.
+- Gradientes para teste de sombreamento: preto para branco, vermelho para verde, vermelho pra azul, verde pra azul.
+- Quadriculado de branco e preto.
+- Mapas suaves e acidentados.
+- Equipamentos de iluminação [lighting rig] (como prefab) para configurar rapidamente as Scene de testes.
 
 
 ##(WIP)Prefabs##
