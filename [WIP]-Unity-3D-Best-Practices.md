@@ -305,3 +305,108 @@ MyGameScripts
    GUI
    ...
 ```
+
+##Otimizações##
+
+###Coloque suas consultas de componentes em cache###
+
+Uma maneira simples de otimizar as consultas de componentes que acontecem com frequência é colocar o resultado em cache. Isto é útil para componentes que nunca mudam, mas são usados frequentemente.
+
+por exemplo, quando você usa isso:
+
+```
+using UnityEngine;
+using System.Collections;
+
+public class example : MonoBehavior {
+    void Update() {
+        transform.Translate(0, 0, 5);
+    }
+}
+```
+
+Adicione:
+
+```
+using UnityEngine;
+using System.Collections;
+
+public class example : MonoBehaviour {
+    Transform thisTransform;
+    public new Transform transform {
+        get {
+            if (thisTransform == null) {
+                thisTransform = base.transform;
+            return thisTransform;
+        }
+    }
+    void Update() {
+        transform.Translate(0, 0, 5);
+    }
+}
+```
+
+O último código irá executar bem mais rápido já que o Unity não tem que achar o componente Transform no Game Object em todo frame. O mesmo se aplica para componentes de script, onde você usa GetComponent em vez de transform ou outra propriedade abreviada.
+
+###Use Built-in Arrays###
+
+Built-in arrays são **rápidos**, muito rápido, então os use.
+
+Enquanto os ArrayList ou classes Array são fáceis de usar já que se pode adicionar elementos facilmente, eles não tem a mesma velocidade. Built-in Arrays tem tamanhos fixos, mas na maior parte do tempo se sabe antes o tamanho máximo e se pode preencher depois. A melhor coisa sobre built-in arrays é que eles incorporam diretamente os tipos de dados de structs em um buffer compacto, sem nenhum tipo de informação ou sobrecarga extra. Assim, iterar o cache é bem simples já que tudo é alinhado na memória.
+
+Generic List (List<Object>) é também, aparentemente, muito rápido e deve ser utilizado em todo caso que se precise de algo dinamico como um ArrayList.
+
+```
+using UnityEngine;
+using System.Collections;
+
+public class example : MonoBehaviour {
+    private Vector3[] positions;
+    void Awake() {
+        positions = new Vector3[100];
+        int i = 0;
+        while (i < 100) {
+            positions[i] = Vector3.zero;
+            i++;
+        }
+    }
+}
+```
+
+###Não chame uma função desnecessariamente###
+
+A melhor e mais simples de todas as otimizações é ter menos trabalho. Por exemplo, quando um inimigo esta distante é, na maioria das vezes, perfeitamente aceitável colocá-lo para "dormir". Isto é, não fazer nada até que o player chegue perto.
+
+Use triggers. Uma simples esfera com um trigger pode fazer maravilhas. Você tem chamadas OnTriggerEnter/Exit quando saindo da influência da esfera que quiser
+
+```
+using UnityEngine;
+using System.Collections;
+
+public class example : MonoBehaviour {
+    void OnTriggerEnter(Collider c) {
+        if (c.CompareTag("Player"))
+            enabled = true;
+    }
+    void OnTriggerExit(Collider c) {
+        if (c.CompareTag("Player"))
+            enabled = false;
+    }
+}
+```
+
+**Não use Enum.ToString() para converter de um Enum para uma string.** Enums não são muito confiáveis em questão de velocidade quando se faz isso. Você deve, em vez disso, usar Enum.GetName(typeof(AttackType), AttackType.Melee); Os testes mostram que Enum.GetName é duas vezes mais rápida do que toString.
+
+**Quando converter uma variável use o posfixo "as type" em vez de pré fixar com (type), pois isso é mais rápido.** Embora se perca a checagem automatica de valores nulos. Lembre que você não precisa converter se estiver usando o metodo genérico GetComponent.
+
+**Não use GameObject.Find para encontrar algo, em vez disso, faça-o como um SerializeField e arraste-o lá se possível.** Seus designers vão te amar por isso no final, mesmo sendo chato de configurar as vezes.
+
+**Deixe que os métodos OnBecameVisible e OnBecameInvisible do MonoBehavior sejam seus amigos.**
+
+**Não acione exceções em erros, eles são lentos.**
+
+**A classe Transform herda de IEnumerable, o que significa que voce pode facilmente iterar pelos filhos em um foreach.** Apenas lembre que sentenças de foreach declaram uma variável que é adicionada à memória e essa memória não será esvaziada no IOS, então isto causa falha de memória.
+
+**Se um dia criar meshes ou texturas dinamicas, tenha certeza de marca-lás como "HideFlads.DontSave", ou você verá a mensagem "Cleaning up leaked objects" toda vez que for salvar.
+
+**se recorrer ao SendMessage, tenha certeza de verificar quando um script está ativado dentro da da função, ja que mesmo scripts desativados recebem mensagens.**
