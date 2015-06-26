@@ -409,4 +409,4 @@ public class example : MonoBehaviour {
 
 **Se um dia criar meshes ou texturas dinamicas, tenha certeza de marca-lás como "HideFlads.DontSave", ou você verá a mensagem "Cleaning up leaked objects" toda vez que for salvar.
 
-**se recorrer ao SendMessage, tenha certeza de verificar quando um script está ativado dentro da da função, ja que mesmo scripts desativados recebem mensagens.**
+Se recorrer ao SendMessage, tenha certeza de verificar quando um script está ativado dentro da da função, ja que mesmo scripts desativados recebem mensagens.**
