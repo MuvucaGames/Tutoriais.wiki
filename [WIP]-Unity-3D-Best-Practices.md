@@ -111,4 +111,27 @@ Singletons são úteis quando usados como gestores, tal como ParticleManager, Au
 
 **Se você planeja traduzir, separe todas as string em um local.** Existem muitas formas de fazer isso. Uma maneira é definir um Text Class com um campo string público para cada string, com o padrão marcado como Inglês, por exemplo. Outras linguagens herdam essa classe e reescrevem os campos com suas próprias traduções equivalentes.
 
-Técnicas mais sofisticadas (apropriada quando o campo de texto é muito grande e/ou o numero de linguagens é grande) vão ler em uma planilha e entender qual é a string certa baseada na linguagem escolhida.
+Técnicas mais sofisticadas (apropriada quando o campo de texto é muito grande e/ou o numero de linguagens é grande) vão ler uma planilha e entender qual é a string certa baseada na linguagem escolhida.
+
+##Testando e Depurando##
+
+**Faça seu próprio contador de FPS**. Sim. Ninguém sabe o que esse contador de FPS do Unity realmente mede, mas não é frame rate (frequência dos quadros). Implemente o seu próprio assim o número pode corresponder com a intuição e inspeção visual.
+
+**Crie um jeito de mostrar a posição do jogador no Mundo**. Isso facilita a identificação de bugs que occorem em um lugar especifico do mundo, o que deixa mais facil de depurar.
+
+**Implemente opções de depuração para facilitar os teste**. Alguns exemplos:
+
+* Desbloquear todos os items.
+* Desativar os inimigos.
+* Desativar a GUI.
+* Fazer o player ser invencível.
+* Desativar todo o gameplay.
+
+**Para os grupos pequenos, faça um prefab para cada membro com opções de depuração.** Coloque algo para identificar o usuário em um arquivo que não irá para o commit e que seja lido quando rodar o jogo. Aqui o porquê:
+
+* Os membros não mandam um commit com suas opções de depuração por acidente e afeta a todos.
+* Mudar uma opção de depuração não afeta a scene.
+
+**Mantenha a scene com todos os elementos do gameplay.** Por exemplo, todos os inimigos na scene, todos os objetos que se pode interagir, etc. Isto facilita o teste de funcionalidade sem que seja necessário jogar por muito tempo.
+
+**Defina constante para os botões de atalho de depuração e os mantenha em um só lugar.** Teclas de depuração não são normalmente (ou convencionalmente) processadas num mesmo local como o resto das teclas do jogo. Para evitar colisões de teclas de atalho, defina as constantes num mesmo lugar. Uma alternativa é processar todas as teclas no mesmo lugar independente de ser de depuração ou não (a desvantagem é que esta classe talvez necessite de referências extras para os objetos por causa disso).
