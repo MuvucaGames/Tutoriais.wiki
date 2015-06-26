@@ -117,7 +117,7 @@ Técnicas mais sofisticadas (apropriada quando o campo de texto é muito grande 
 
 **Faça seu próprio contador de FPS**. Sim. Ninguém sabe o que esse contador de FPS do Unity realmente mede, mas não é frame rate (frequência dos quadros). Implemente o seu próprio assim o número pode corresponder com a intuição e inspeção visual.
 
-**Crie um jeito de mostrar a posição do jogador no Mundo**. Isso facilita a identificação de bugs que occorem em um lugar especifico do mundo, o que deixa mais facil de depurar.
+**Crie um jeito de mostrar a posição do jogador no Mundo**. Isso facilita a identificação de bugs que occorem em um lugar especifico do mundo, o que deixa mais fácil de depurar.
 
 **Implemente opções de depuração para facilitar os teste**. Alguns exemplos:
 
@@ -134,4 +134,18 @@ Técnicas mais sofisticadas (apropriada quando o campo de texto é muito grande 
 
 **Mantenha a scene com todos os elementos do gameplay.** Por exemplo, todos os inimigos na scene, todos os objetos que se pode interagir, etc. Isto facilita o teste de funcionalidade sem que seja necessário jogar por muito tempo.
 
-**Defina constante para os botões de atalho de depuração e os mantenha em um só lugar.** Teclas de depuração não são normalmente (ou convencionalmente) processadas num mesmo local como o resto das teclas do jogo. Para evitar colisões de teclas de atalho, defina as constantes num mesmo lugar. Uma alternativa é processar todas as teclas no mesmo lugar independente de ser de depuração ou não (a desvantagem é que esta classe talvez necessite de referências extras para os objetos por causa disso).
+**Defina constantes para os botões de atalho de depuração e os mantenha em um só lugar.** Teclas de depuração não são normalmente (ou convencionalmente) processadas num mesmo local como o resto das teclas do jogo. Para evitar colisões de teclas de atalho, defina as constantes num mesmo lugar. Uma alternativa é processar todas as teclas no mesmo lugar independente de ser de depuração ou não (a desvantagem é que esta classe talvez necessite de referências extras para os objetos por causa disso).
+
+##Documentação##
+
+**Documente a sua configuração**. A maior parte da documentação deve ficar no código, mas certas coisas devem ser documentadas fora do código. Fazer os designers caçarem as configurações no código é perda de tempo. Configurações documentadas aumentam a eficiência (se os documentos estiverem atualizados).
+
+Documente o seguinte:
+
+* Uso da Layer (para colisão, culling e raycasting - essencialmente, o que deveria estar em casa layer).
+* Uso de Tag.
+* A Profundidade da GUI na Layer (o que deve aparecer acima de que).
+* Configuração da scene.
+* Preferências de idioma.
+* Estrutura da Prefab.
+* Layer de Animação.
