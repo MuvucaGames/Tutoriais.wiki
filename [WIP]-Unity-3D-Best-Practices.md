@@ -414,3 +414,19 @@ public class example : MonoBehaviour {
 ##Depurando##
 
 **Quando estiver depurando o código, o método Debug.Break() é extremamente útil para pausar o jogo nos quadros principais.**
+
+##Reduzindo o Uso da Memória##
+
+**Evite o uso de foreach()**. Este chama o getEnumerator() em seu tipo de lista, que vai alocar um enumerador na pilha apenas para jogar fora. Você deve usar a sintaxe mais detalhada C++-Style do for().
+
+**Evite strings.** Strings são imutavéis no .NET e alocadas na memória. Você não pode as manipular como na linguagem C. Para UI's, use o [StringBuilder](https://msdn.microsoft.com/en-us/library/2839d5h5%28v=vs.71%29.aspx) para construir strings de uma maneira mais eficiente. Atrase a conversão para string até o mais tarde possível. Você pode usá-las como chaves, por que os literais devem apontar para a mesma instância na memória, mas não as manipule muito.
+
+**Use structs.** tipos Struct in mono são alocados na pilha, então se tiver um classe utilitária que não vá sair do escopo, transforme em um struct. Lembre-se, structs são passadas por valor, então você deve prefixar um paramêtro com "ref" para evitar perdas na cópia.
+
+**Substitua arrays fixos limitados ao escopo por structs.** Se você tem um array de tamanho fixo que não vá sair do escopo considere substituí-lo por um membro do array que você possa reutilizar, ou crie uma struct com campos que espelhem o array. Eu substitui um Vector3[4] que era alocado toda vez que chamava a classe Spine com uma ControlList struct que tinha quatro campos. e então eu adicionei uma propriedade "this[]" para acesso baseado no indice. Isto salvou uma tonelada de alocações, por que tinha uma frequência alta de funções.
+
+**Evite os métodos de extensão do IEnumerable.** Nem precisa dizer que a maioria dos métodos de extensão do Linq IEnumerable, mesmo sendo úteis, vão criar novas alocações. Entretanto, eu fiquei surpreso que chamando .Any() em um IList(), que eu esperava ser uma função virtual para Count > 0, chamou uma alocação. A mesma coisa para outros métodos que deveriam ser triviais em um IList, como o First() e Last(). Se alguém puder me esclarecer o porquê disto eu agradeço. Por causa disso, e a restrição do foreach(), eu vou mais longe e digo evite abstrair o IEnumerable<> nas suas interfaces, e use o IList() em vez disso.
+
+**Minimize o uso de ponteiros de funções.** Colocar um método de uma classe em um delegate ou um Func<> faz que seja guardada, o que aciona uma alocação. eu não sei nenhuma maneira de salvar uma ligação de um metodo sem guardá-lo. Eu deixei boa parte dos meus ponteiros de funções, por que eles são uma benção para a dissociação e eu vou ter que iver com as alocações, mas eu removi alguns.
+
+**Cuidado com materiais clonados.** Se você tiver materiais de propridade de qualquer renderizador, o material será clonado mesmo se você não configurar nada nele. Este material não é GC'zado, e apenas será limpado quando mudar de level ou chamar Resources.UnloadUnusedAssets(). use o myRenderer.sharedMaterial se você não quiser ajustar esse material.
