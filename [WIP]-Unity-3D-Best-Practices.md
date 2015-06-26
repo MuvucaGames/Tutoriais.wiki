@@ -54,7 +54,7 @@ if (myObjet == null){
 - Gradientes para teste de sombreamento: preto para branco, vermelho para verde, vermelho pra azul, verde pra azul.
 - Quadriculado de branco e preto.
 - Mapas suaves e acidentados.
-- Equipamentos de iluminação [lighting rig] (como prefab) para configurar rapidamente as Scene de testes.
+- Equipamentos de iluminação (lighting rig) , como prefab, para configurar rapidamente as Scene de testes.
 
 
 ##(WIP)Prefabs##
