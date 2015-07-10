@@ -109,41 +109,187 @@ Algumas situações são mais complicadas. Por exemplo, certa mudança pode envo
 
 **Não deixe objetos 'Spawnados' quebrar sua hierarquia ao executar o jogo** Defina o objeto de cena como 'pai hierárquico' dele para ser mais fácil encontrá-lo quando o jogo está em execução. Este objeto pode ser vazio ou até mesmo um Singleton, para facilitar o acesso via código.
 
-##Class Design##
+##Design de Classes##
 
-**Utilize Singletons quando conveniente** A classe à seguir tornará como Singleton qualquer classe que a Herdar.
+**Use *singletons* por conveniencia**. A classe a seguir fará de qualquer classe herdada um *singleton* automaticamente:
 
-```
-public class Singleton<T> : MonoBehaviour where T : MonoBehaviour
-{
-   protected static T instance;
 
-   /**
-      Returns the instance of this singleton.
-   */
-   public static T Instance
-   {
-      get
-      {
-         if(instance == null)
-         {
-            instance = (T) FindObjectOfType(typeof(T));
+    public class Singleton<T> : MonoBehaviour where T : MonoBehaviour
+    {
+       protected static T instance;
 
-            if (instance == null)
-            {
-               Debug.LogError("An instance of " + typeof(T) + 
-                  " is needed in the scene, but there is none.");
-            }
-         }
+       /**
+          Returns the instance of this singleton.
+       */
+       public static T Instance
+       {
+          get
+          {
+             if(instance == null)
+             {
+                instance = (T) FindObjectOfType(typeof(T));
 
-         return instance;
-      }
-   }
-}
-```
+                if (instance == null)
+                {
+                   Debug.LogError("An instance of " + typeof(T) +
+                      " is needed in the scene, but there is none.");
+                }
+             }
 
-Singletons são úteis quando usados como gestores, tal como ParticleManager, AudioManager ou GUIManager.
-(continua...)
+             return instance;
+          }
+       }
+    }
+
+*Singletons* são úteis para *managers*, como ***ParticleManager*** or ***AudioManager*** or ***GUIManager***.
+
+- Evite usar *singletons* para instâncias únicas de *prefabs* que não são *managers* (como *Player*). Não aderir a este princípio complica hierarquias de herança, e torna certos tipos de mudança mais difíceis. Ao invés disso, mantenha referências a elas no seu *GameManager* (ou outra classe Divina apropriada ;-) )
+- Defina propriedades e métodos estáticos para variáveis públicas e métodos que são utilizados frequentemente de fora da classe. Isso permite que você escreva *GameManager.Player* ao invés de *GameManager.Instance.player*
+
+**Para componentes, nunca faça variáveis públicas que não devam ser ajustadas no *inspector* **. Do contrário, elas *serão* alteradas pelo *designer*, especialmente se não for claro o que ela faz. Se parecer inevitável, use a *tag* **[HideInInspector]**. Não torne as coisas públicas para que elas apareçam no inspector. Apenas propriedades ou membros que você quer alterar de fora de sua classe devem ser públicos. Ao invés disso, utilize o atributo *[SerializeField] (@SerializeField)* para tornar variáveis visíveis no inspector. Se você tem alguma coisa que necessita ser pública mas não editável pelo designer, então utilize [HideInInspector] (@HideInInspector). Ainda sobre isso, não torne coisas públicas apenas por diversão. Quanto mais funções públicas e variáveis membro você tiver em uma classe, mais coisas são exibidas na lista *drop-down* quando você acessá-la. Deixe tudo limpo.
+
+**Separe a interface da lógica do jogo**. Isso é basicamente o padrão *MVC*.
+
+*Qualquer* *input controller* deve apenas dar comandos aos componentes apropriados para informá-los que o *controller* foi acionado. Por exemplo, na lógica do *controller*, o *controller* poderia decidir quais comandos enviar baseado no estado do Jogador. Mas isso é ruim (por exemplo, isso levaria a lógica duplicada se mais *controllers* forem dicionados). Ao invés disso, o objeto Jogador deve ser notificado da intenção de mover para frente, e então, baseado em seu estado atual (lentidão ou atordoamento, por exemplo) alterar a velocidade do jogador na direção correta. *Controllers* devem apenas fazer coisas relacionadas ao seu próprio estado (o *controller* não muda o estado se o jogador muda o estado; portanto, o *controller* não deve saber o estado do jogador de forma alguma). Outro exemplo é a mudança de armas. A forma correta de fazê-lo é com um método em ***PlayerSwitchWeapon(Weapon newWeapon)***, que o *GUI* pode chamar. O *GUI* não deve manupular transformações e *parents* e todas essas coisas.
+
+*Qualquer* componente de interface só deve manter dados e processamento relacionado ao seu próprio estado. Por exemplo, para mostrar um mapa, o *GUI* pode computar o que mostrar baseado nos movimentos do jogador. No entando, isso é dado do estado do jogo e não pertence ao *GUI*. O *GUI* deve apenas mostrar o dado do estado do jogo, que deve ser mantido em outro lugar. Os dados do mapa devem ser mantidos em outro lugar (no *GameManager*, por exemplo).
+
+*Objetos de Gameplay* não devem saber praticamente nada sobre o *GUI*. A única exceção é o comportamento de pausa, que deve ser controlado globalmente através de *Time.timeScale* (o que também não é uma boa idéia... veja). Objetos de *Gameplay* devem saber que o jogo está pausado. Mas só isso. Portanto, não há ligação entre os componentes *GUI* para elementos de *gameplay*.
+
+No geral, se você deletar qualquer das classes *GUI*, o jogo ainda deve compilar.
+
+Você deve ser capaz de re-implementar o *GUI* e o *input* sem precisar escrever qualquer nova lógica de jogo.
+
+**Separe estado de variáveis-atalho**. Variáveis-atalho são usadas para velocidade e conveniência e podem ser recuperadas do estado. Separando-as você torna mais fácil:
+
+- salvar o estado do jogo, e
+- debugar o estado do jogo.
+
+Uma forma de fazer isso é definir uma classe *SaveData* para cada classe de lógica do jogo.
+
+    [Serializable]
+    PlayerSaveData
+    {
+       public float health; //public for serialisation, not exposed in inspector
+    }
+
+    Player
+    {
+       //... bookkeeping variables
+
+       //Don’t expose state in inspector. State is not tweakable.
+       private PlayerSaveData playerSaveData;
+    }
+
+**Não use strings para qualquer coisa além de mostrar texto.** Em particular, não use strings para identificar objetos ou prefabs etc. Uma infeliz exceção são as animações, que geralmente são acessadas com seus nomes em *string*.
+
+**Evite usar arrays públicas acopladas a índices.** Por exemplo, não defina um *array* de armas, um *array* de balas, um *array* de partículas, em que seu código fique assim:
+
+
+    public void SelectWeapon(int index)
+    {
+       currentWeaponIndex = index;
+       Player.SwitchWeapon(weapons[currentWeapon]);
+    }
+
+    public void Shoot()
+    {
+       Fire(bullets[currentWeapon]);
+       FireParticles(particles[currentWeapon]);
+    }
+
+O problema aqui não está tanto no código, mas em atribuir valores no *inspector* sem cometer erros.
+
+Ao invés disso, defina a classe que encapsula as três variáveis e então faça um array disso:
+
+
+    [Serializable]
+    public class Weapon
+    {
+       public GameObject prefab;
+       public ParticleSystem particles;
+       public Bullet bullet;
+    }
+
+O código fica mais limpo, e mais importante, é mais difícil cometer erros ao setar os dados no *inspector*
+
+**Evite usar arrays para estruturas que não sejam sequências.** Por exemplo, o jogador pode ter três tipos de ataque. Cada um usa a arma atual, mas gera balas diferentes e comportamente diferente.
+
+Você pode ficar tentado a jogadar as três balas em um array, e então usar esse tipo de lógica:
+
+    public void FireAttack()
+    {
+       /// behaviour
+       Fire(bullets[0]);
+    }
+
+    public void IceAttack()
+    {
+       /// behaviour
+       Fire(bullets[1]);
+    }
+
+    public void WindAttack()
+    {
+       /// behaviour
+       Fire(bullets[2]);
+    }
+
+Enums podem fazer as coisas ficarem melhores no código...
+
+    public void WindAttack()
+    {
+       /// behaviour
+       Fire(bullets[WeaponType.Wind]);
+    }
+
+...mas não no *inspector*.
+
+É melhor usar variáveis separadas para que os nomes ajudem a mostrar que conteúdo deve ser colocado. Use uma classe para tornar mais limpo.
+
+
+    [Serializable]
+    public class Bullets
+    {
+       public Bullet FireBullet;
+       public Bullet IceBullet;
+       public Bullet WindBullet;
+    }
+
+Isso assume que não existem outros dados *Fire*, *Ice* e *Wind*.
+
+**Agrupe dados em classes serializáveis para tornar as coisas mais limpas no *inspector*.** Algumas entidades podem possuir dúzias de valores ajustáveis. Isso pode tornar um pesadelo a procura pela variável correta no *inspector*. Para deixar as coisas mais fáceis, siga esses passos:
+
+- Defina classes separadas para grupos de variáveis. Torne-as públicas e serializáveis.
+- Na classe primária, defina variáveis públicas de cada tipo definido acima.
+- Não inicialize essas variáveis no *Awake* ou *Start*; já que são serializáveis, o Unity vai cuidar disso.
+- Você pode especificar *defaults* como antes atribuindo valores na definição;
+
+Isso agrupará variáveis em unidades retraíveis no *inspector*, o que é mais fácil de gerenciar.
+
+    [Serializable]
+    public class MovementProperties //Not a MonoBehaviour!
+    {
+       public float movementSpeed;
+       public float turnSpeed = 1; //default provided
+    }
+
+    public class HealthProperties //Not a MonoBehaviour!
+    {
+       public float maxHealth;
+       public float regenerationRate;
+    }
+
+    public class Player : MonoBehaviour
+    {
+       public MovementProperties movementProeprties;
+       public HealthPorperties healthProeprties;
+    }
+
+**Tag/Layer**: Uma das primeiras coisas que você deve fazer é criar duas classes estáticas com suas *Tags* e classes para que você não bagunce as coisas com a problemática de  maiúsculas e minúsculas or coisas assim da memória.
+
+
+**Tag/Layer**: Quando checar uma tag, use o método *CompareTag* no componente ou *GameObject*.
 
 ##Texto##
 
