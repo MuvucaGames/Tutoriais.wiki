@@ -12,7 +12,7 @@ Aqui serão descritas as melhores praticas para usar Unity 3D, que foram copiada
 
 
 
-**Coloque os Prefabs e as pastas (Empty Gmae Object) nas coordenadas 0 0 0.** Se a Transform não é especificamente usada no posicionamento de um Object, esse deve estar na origem (x= 0, y= 0, z= 0). Deste modo tende-se a ter menos perigo de encontrar problemas com posicionamento local e global, tornando o código mais simples.
+**Coloque os Prefabs e as pastas (Empty Game Object) nas coordenadas 0 0 0.** Se a Transform não é especificamente usada no posicionamento de um Object, esse deve estar na origem (x= 0, y= 0, z= 0). Deste modo tende-se a ter menos perigo de encontrar problemas com posicionamento local e global, tornando o código mais simples.
 
 
 
