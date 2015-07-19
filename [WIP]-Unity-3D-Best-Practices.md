@@ -576,3 +576,70 @@ public class example : MonoBehaviour {
 **Minimize o uso de ponteiros de funções.** Colocar um método de uma classe em um delegate ou um Func<> faz que seja guardada, o que aciona uma alocação. eu não sei nenhuma maneira de salvar uma ligação de um metodo sem guardá-lo. Eu deixei boa parte dos meus ponteiros de funções, por que eles são uma benção para a dissociação e eu vou ter que iver com as alocações, mas eu removi alguns.
 
 **Cuidado com materiais clonados.** Se você tiver materiais de propridade de qualquer renderizador, o material será clonado mesmo se você não configurar nada nele. Este material não é GC'zado, e apenas será limpado quando mudar de level ou chamar Resources.UnloadUnusedAssets(). use o myRenderer.sharedMaterial se você não quiser ajustar esse material.
+
+
+## Pegadinhas interessantes do sistema de serialização que não sei aonde mais colocar
+
+Do blog da Unity:
+
+### Classes personalizadas se comportam  como structs
+
+    [Serializable]
+    class Animal
+    {
+        public string name;
+    }
+    
+    class MyScript : MonoBehaviour
+    {
+        public Animal[] animals;
+    }
+
+Se você criar um array de Animais com três referências para um único objeto `Animal`, são três objetos para o stream de serialização. Quando for desserializado haverão 3 objetos diferentes. Se for necessário serializar um grafo complexo com referências, não se deve confiar que o serializador do Unity vá resolver tudo automagicamente para você, será necessário um pouco de trabalho para conseguir que o grafo de objetos seja serializado corretamente. Veja o exemplo abaixo de como serializar as coisas que o Unity não serializa sozinho.
+
+Note que isto só acontece com classes personalizadas. Como os dados desta classe são parte dos dados do `MonoBehaviour` em que eles são utilizados, eles são serializados "inline". Quando os campos fazem referência a um objeto que deriva de `UnityEngine.Object`, como em "`public Camera myCamera`", os dados dessa câmera não são serializados inline mas sim uma referência a este `UnityEngine.Object` é serializado.
+
+### Não há suporte para null em classes personalizadas
+
+Perguntinha rápida: Quantas alocações são feitas quando um objeto que use o script abaixo é desserializado?
+
+    class Test : MonoBehaviour
+    {
+        public Trouble t;
+    }
+    
+    [Serializable]
+    class Trouble
+    {
+        public Trouble t1;
+        public Trouble t2;
+        public Trouble t3;
+    }
+
+Não seria estranho esperar uma única alocação, do objeto `Test`. Também não seria estranho esperar que sejam 2 alocações, uma para o objeto `Test` e uma para um objeto `Trouble`. Mas a resporta correta é **729**. O serializador não suporta `null`. Se um objeto é serializado e um campo for nulo, um objeto novo deste tipo é instanciado e serializado. Obviamente isto pode levar a ciclos infinitos, então há um limite de profundidade relativamente mágico de 7 níveis. Quando chega a este nível, param de ser serializados campos que possuem classes personalizadas, structs, listas e arrays. [1]
+
+Como muitos dos subsistemas são construídos sobre o sistema de serialização, esta alocação inesperadamente grande para a classe `Test` irá fazer com que todos estes outros subsistemas ficarem mais lentos que o necessário. Quase sempre que investigamos os problemas de performance de nossos clientes nós encontramos este problema, tanto que adicionamos um alerta para este caso no Unity 4.5.
+
+[1] Mentira, a resposta correta não é 729. Nos dias muito antigos antes deste limite de 7 níveis de profundidade, Unity entraria num loop infinito e acabaria com toda a memória se houvesse uma classe como a `Trouble`. A primeira correção para isto foi 5 anos atrás para que não fossem serializados campos que fossem do mesmo tipo da classe atual. Obviamente, isto não é a correção mais robusta, é fácil criar um ciclo usando `Trouble1 -> Trouble2 -> Trouble1 -> Trouble2`. Então pouco tempo depois foi implementado o limite de 7 níveis de profundidade para contemplar estes casos também. Mas o que importa é saber que se houver um ciclo, você terá problemas.
+
+### Não há suporte a polimorfismo
+
+Se você tiver o seguinte array
+
+    public Animal[] animals
+
+e preenchê-lo com uma instância de um cachorro, um gato e uma girafa, depois da serialização, haverão somente três instâncias de Animal.
+
+Uma maneira de lidar com estas limitação é saber que se aplica somente a classes personalizadas, que são serializadas inline. Referências para outros objetos `UnityEngine.Object` são serializados como referências reais e para estas classes o polimorfismo realmente funciona. Assim basta derivar suas classes de `ScriptableObject` ou outra classe derivada de `MonoBehaviour`. O lado ruim disto é que será necessário guardar este objeto em algum lugar e não pode ser serializado inline corretamente.
+
+Fontes:
+
+http://devmag.org.za/2012/07/12/50-tips-for-working-with-unity-best-practices/
+
+https://docs.google.com/document/d/1qrAcSyLoiVBNzOiJYlC64UiU3ZwDbsw-zSzIeRzZnnE/edit
+
+http://docs.unity3d.com/Documentation/ScriptReference/index.Performance_Optimization.html
+
+http://andrewfray.wordpress.com/2013/02/04/reducing-memory-usage-in-unity-c-and-netmono/
+
+http://blogs.unity3d.com/2014/06/24/serialization-in-unity/
